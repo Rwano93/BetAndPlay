@@ -1,0 +1,64 @@
+<svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFA000;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="200" height="120" rx="15" fill="url(#bg)"/>
+  
+  <!-- Player cards -->
+  <rect x="20" y="25" width="20" height="28" rx="3" fill="white" filter="url(#shadow)"/>
+  <rect x="24" y="29" width="12" height="8" rx="2" fill="#FF073A"/>
+  <text x="30" y="36" text-anchor="middle" fill="white" font-family="Arial" font-size="7" font-weight="bold">A</text>
+  
+  <rect x="42" y="25" width="20" height="28" rx="3" fill="white" filter="url(#shadow)"/>
+  <rect x="46" y="29" width="12" height="8" rx="2" fill="#FF073A"/>
+  <text x="52" y="36" text-anchor="middle" fill="white" font-family="Arial" font-size="7" font-weight="bold">A</text>
+  
+  <!-- Community cards -->
+  <rect x="70" y="45" width="18" height="25" rx="3" fill="white" filter="url(#shadow)"/>
+  <rect x="73" y="48" width="12" height="8" rx="2" fill="#000000"/>
+  <text x="79" y="55" text-anchor="middle" fill="white" font-family="Arial" font-size="7" font-weight="bold">K</text>
+  
+  <rect x="90" y="45" width="18" height="25" rx="3" fill="white" filter="url(#shadow)"/>
+  <rect x="93" y="48" width="12" height="8" rx="2" fill="#000000"/>
+  <text x="99" y="55" text-anchor="middle" fill="white" font-family="Arial" font-size="7" font-weight="bold">K</text>
+  
+  <rect x="110" y="45" width="18" height="25" rx="3" fill="white" filter="url(#shadow)"/>
+  <rect x="113" y="48" width="12" height="8" rx="2" fill="#000000"/>
+  <text x="119" y="55" text-anchor="middle" fill="white" font-family="Arial" font-size="7" font-weight="bold">A</text>
+  
+  <rect x="130" y="45" width="18" height="25" rx="3" fill="white" filter="url(#shadow)"/>
+  <rect x="133" y="48" width="12" height="8" rx="2" fill="#000000"/>
+  <text x="139" y="55" text-anchor="middle" fill="white" font-family="Arial" font-size="7" font-weight="bold">7</text>
+  
+  <rect x="150" y="45" width="18" height="25" rx="3" fill="white" filter="url(#shadow)"/>
+  <rect x="153" y="48" width="12" height="8" rx="2" fill="#000000"/>
+  <text x="159" y="55" text-anchor="middle" fill="white" font-family="Arial" font-size="7" font-weight="bold">2</text>
+  
+  <!-- Labels -->
+  <text x="31" y="20" text-anchor="middle" fill="white" font-family="Arial" font-size="9" font-weight="bold">HOLE</text>
+  <text x="100" y="35" text-anchor="middle" fill="white" font-family="Arial" font-size="9" font-weight="bold">COMMUNITY</text>
+  
+  <!-- Hand rank -->
+  <rect x="70" y="75" width="60" height="25" rx="5" fill="rgba(255,255,255,0.2)" filter="url(#shadow)"/>
+  <text x="100" y="90" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">FOUR OF A KIND</text>
+  
+  <!-- Chips -->
+  <circle cx="30" cy="80" r="12" fill="#FFD700" filter="url(#shadow)"/>
+  <circle cx="30" cy="80" r="8" fill="#FFA000"/>
+  <text x="30" y="85" text-anchor="middle" fill="white" font-family="Arial" font-size="8" font-weight="bold">$</text>
+  
+  <circle cx="50" cy="80" r="12" fill="#FF073A" filter="url(#shadow)"/>
+  <circle cx="50" cy="80" r="8" fill="#FF4081"/>
+  <text x="50" y="85" text-anchor="middle" fill="white" font-family="Arial" font-size="8" font-weight="bold">A</text>
+  
+  <!-- Title -->
+  <text x="100" y="110" text-anchor="middle" fill="white" font-family="Arial" font-size="16" font-weight="bold">POKER</text>
+</svg>

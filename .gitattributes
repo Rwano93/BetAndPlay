@@ -1,0 +1,65 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Dart files
+*.dart text eol=lf
+
+# Flutter specific
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+
+# Images (binary files)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg text eol=lf
+*.webp binary
+
+# Audio/Video (binary files)
+*.mp3 binary
+*.mp4 binary
+*.wav binary
+*.avi binary
+*.mov binary
+
+# Documents (binary files)
+*.pdf binary
+*.doc binary
+*.docx binary
+*.xls binary
+*.xlsx binary
+
+# Archives (binary files)
+*.zip binary
+*.rar binary
+*.tar binary
+*.gz binary
+*.7z binary
+
+# Executables (binary files)
+*.exe binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.app binary
+
+# Flutter build files (binary)
+*.apk binary
+*.aab binary
+*.ipa binary
+*.app binary
+*.framework binary
+*.dylib binary
+*.so binary
+*.jar binary
+*.aar binary
+
+# Keep line endings consistent
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
