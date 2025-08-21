@@ -25,28 +25,28 @@ class _MainHubState extends State<MainHub> with TickerProviderStateMixin {
     GameInfo(
       name: 'Blackjack',
       subtitle: '3D Table • Side Bets • Live Dealer',
-      imageUrl: 'assets/images/real_games/blackjack.jpg',
+      imageUrl: 'assets/images/games/blackjack.svg',
       gradient: const [Color(0xFFFF006E), Color(0xFFFF4081)],
       minBet: 10,
     ),
     GameInfo(
       name: 'Roulette',
       subtitle: 'European • 3D Wheel • Live Spin',
-      imageUrl: 'assets/images/real_games/roulette.jpg',
+      imageUrl: 'assets/images/games/roulette.svg',
       gradient: const [Color(0xFFFF073A), Color(0xFFFF4081)],
       minBet: 5,
     ),
     GameInfo(
       name: 'Baccarat',
       subtitle: 'Punto Banco • 3D Cards • Auto Deal',
-      imageUrl: 'assets/images/real_games/baccarat.jpg',
+      imageUrl: 'assets/images/games/baccarat.svg',
       gradient: const [Color(0xFF00F5FF), Color(0xFF0080FF)],
       minBet: 25,
     ),
     GameInfo(
       name: 'Poker',
       subtitle: 'Texas Hold\'em • 6 Players • Tournament',
-      imageUrl: 'assets/images/real_games/poker.jpg',
+      imageUrl: 'assets/images/games/poker.svg',
       gradient: const [Color(0xFF00F5FF), Color(0xFF0080FF)],
       minBet: 50,
     ),
@@ -354,7 +354,7 @@ class _MainHubState extends State<MainHub> with TickerProviderStateMixin {
               crossAxisCount: 2,
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
-              childAspectRatio: 2.5,
+              childAspectRatio: 2.8,
               children: AnimationConfiguration.toStaggeredList(
                 duration: const Duration(milliseconds: 400),
                 childAnimationBuilder: (widget) => SlideAnimation(
@@ -374,7 +374,7 @@ class _MainHubState extends State<MainHub> with TickerProviderStateMixin {
                       final canClaim = transactionManager.getTimeUntilNextBonus() == 'now';
                       return _buildQuickActionCard(
                         title: 'Daily Bonus',
-                        subtitle: canClaim ? 'Claim rewards' : 'Already claimed',
+                        subtitle: canClaim ? 'Claim rewards' : 'Claimed',
                         icon: Icons.card_giftcard,
                         colors: canClaim 
                             ? const [Color(0xFFFFD700), Color(0xFFFFA000)]
