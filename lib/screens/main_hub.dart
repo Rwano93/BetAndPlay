@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:vegasverse/models/user_model.dart';
 import 'package:vegasverse/models/transaction_manager.dart';
 import 'package:vegasverse/screens/profile_screen.dart';
 import 'package:vegasverse/screens/game_selection_screen.dart';
 import 'package:vegasverse/widgets/game_card.dart';
-import 'package:vegasverse/widgets/animated_balance.dart';
 import 'package:vegasverse/services/image_service.dart';
 import 'package:vegasverse/services/matchmaking_service.dart';
 
@@ -399,7 +397,7 @@ class _MainHubState extends State<MainHub> with TickerProviderStateMixin {
     required String subtitle,
     required IconData icon,
     required List<Color> colors,
-    required VoidCallback onTap,
+    VoidCallback? onTap,
   }) {
     return GestureDetector(
       onTap: onTap,
