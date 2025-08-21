@@ -25,28 +25,28 @@ class _MainHubState extends State<MainHub> with TickerProviderStateMixin {
     GameInfo(
       name: 'Blackjack',
       subtitle: '3D Table • Side Bets • Live Dealer',
-      imageUrl: 'assets/images/real_games/blackjack.jpg',
+      imageUrl: 'assets/images/games/blackjack.svg',
       gradient: const [Color(0xFFFF006E), Color(0xFFFF4081)],
       minBet: 10,
     ),
     GameInfo(
       name: 'Roulette',
       subtitle: 'European • 3D Wheel • Live Spin',
-      imageUrl: 'assets/images/real_games/roulette.jpg',
+      imageUrl: 'assets/images/games/roulette.svg',
       gradient: const [Color(0xFFFF073A), Color(0xFFFF4081)],
       minBet: 5,
     ),
     GameInfo(
       name: 'Baccarat',
       subtitle: 'Punto Banco • 3D Cards • Auto Deal',
-      imageUrl: 'assets/images/real_games/baccarat.jpg',
+      imageUrl: 'assets/images/games/baccarat.svg',
       gradient: const [Color(0xFF00F5FF), Color(0xFF0080FF)],
       minBet: 25,
     ),
     GameInfo(
       name: 'Poker',
       subtitle: 'Texas Hold\'em • 6 Players • Tournament',
-      imageUrl: 'assets/images/real_games/poker.jpg',
+      imageUrl: 'assets/images/games/poker.svg',
       gradient: const [Color(0xFF00F5FF), Color(0xFF0080FF)],
       minBet: 50,
     ),
@@ -126,8 +126,9 @@ class _MainHubState extends State<MainHub> with TickerProviderStateMixin {
             const SizedBox(width: 12),
             Text(
               'BET & PLAY',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                 fontWeight: FontWeight.bold,
+                fontSize: 28,
                 foreground: Paint()
                   ..shader = const LinearGradient(
                     colors: [Color(0xFFFF006E), Color(0xFF00F5FF)],
@@ -148,49 +149,50 @@ class _MainHubState extends State<MainHub> with TickerProviderStateMixin {
     return Consumer<TransactionManager>(
       builder: (context, transactionManager, child) {
         return Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
               decoration: BoxDecoration(
                 color: const Color(0xFFFFD700).withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: const Color(0xFFFFD700), width: 1),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.monetization_on, color: Color(0xFFFFD700), size: 16),
-                  const SizedBox(width: 6),
+                  const Icon(Icons.monetization_on, color: Color(0xFFFFD700), size: 12),
+                  const SizedBox(width: 3),
                   Text(
-                    '\$${transactionManager.credits.toStringAsFixed(1)}K',
+                    '\$${transactionManager.credits}',
                     style: const TextStyle(
                       color: Color(0xFFFFD700),
                       fontWeight: FontWeight.bold,
-                      fontSize: 12,
+                      fontSize: 10,
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 6),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
               decoration: BoxDecoration(
                 color: const Color(0xFF00F5FF).withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: const Color(0xFF00F5FF), width: 1),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.diamond, color: Color(0xFF00F5FF), size: 16),
-                  const SizedBox(width: 6),
+                  const Icon(Icons.diamond, color: Color(0xFF00F5FF), size: 12),
+                  const SizedBox(width: 3),
                   Text(
                     '${transactionManager.gems}',
                     style: const TextStyle(
                       color: Color(0xFF00F5FF),
                       fontWeight: FontWeight.bold,
-                      fontSize: 12,
+                      fontSize: 10,
                     ),
                   ),
                 ],
@@ -374,7 +376,7 @@ class _MainHubState extends State<MainHub> with TickerProviderStateMixin {
                       final canClaim = transactionManager.getTimeUntilNextBonus() == 'now';
                       return _buildQuickActionCard(
                         title: 'Daily Bonus',
-                        subtitle: canClaim ? 'Claim rewards' : 'Already claimed',
+                        subtitle: canClaim ? 'Claim now' : 'Claimed',
                         icon: Icons.card_giftcard,
                         colors: canClaim 
                             ? const [Color(0xFFFFD700), Color(0xFFFFA000)]
@@ -722,26 +724,37 @@ class _MainHubState extends State<MainHub> with TickerProviderStateMixin {
   }
 
   void _handleDailyBonus() async {
-    final transactionManager = context.read<TransactionManager>();
-    final userModel = context.read<UserModel>();
-    
-    final canClaim = await transactionManager.canClaimDailyBonus();
-    
-    if (canClaim) {
-      await transactionManager.claimDailyBonus();
-      userModel.addXP(50); // Bonus XP pour le bonus quotidien
+    try {
+      final transactionManager = context.read<TransactionManager>();
+      final userModel = context.read<UserModel>();
       
+      final canClaim = await transactionManager.canClaimDailyBonus();
+      
+      if (canClaim) {
+        await transactionManager.claimDailyBonus();
+        userModel.addXP(50); // Bonus XP pour le bonus quotidien
+        
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Daily bonus claimed! +200 Credits +50 XP'),
+            backgroundColor: Color(0xFFFFD700),
+          ),
+        );
+      } else {
+        final timeRemaining = transactionManager.getTimeUntilNextBonus();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Daily bonus available in $timeRemaining'),
+            backgroundColor: const Color(0xFFFF073A),
+          ),
+        );
+      }
+    } catch (e) {
+      // Gestion d'erreur en cas de problème
+      debugPrint('Erreur lors de la récupération du bonus: $e');
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Daily bonus claimed! +200 Credits +50 XP'),
-          backgroundColor: Color(0xFFFFD700),
-        ),
-      );
-    } else {
-      final timeRemaining = transactionManager.getTimeUntilNextBonus();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Daily bonus available in $timeRemaining'),
+          content: Text('Erreur lors de la récupération du bonus. Veuillez réessayer.'),
           backgroundColor: const Color(0xFFFF073A),
         ),
       );

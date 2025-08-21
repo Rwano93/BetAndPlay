@@ -134,38 +134,57 @@ class TransactionManager extends ChangeNotifier {
   
   // Daily bonus (every 24 hours)
   Future<void> claimDailyBonus() async {
-    await addCredits(200, 'Daily Bonus');
-    await _storage.setString('lastDailyBonus', DateTime.now().toIso8601String());
+    try {
+      await addCredits(200, 'Daily Bonus');
+      await _storage.setString('lastDailyBonus', DateTime.now().toIso8601String());
+    } catch (e) {
+      // En cas d'erreur, on ne fait rien et on laisse l'utilisateur réessayer
+      debugPrint('Erreur lors de la récupération du bonus quotidien: $e');
+      // Re-lancer l'erreur pour que l'interface puisse la gérer
+      rethrow;
+    }
   }
   
   Future<bool> canClaimDailyBonus() async {
-    String? lastClaim = await _storage.getString('lastDailyBonus');
-    if (lastClaim == null) return true;
-    
-    DateTime lastClaimDate = DateTime.parse(lastClaim);
-    DateTime now = DateTime.now();
-    
-    return now.difference(lastClaimDate).inHours >= 24;
+    try {
+      String? lastClaim = await _storage.getString('lastDailyBonus');
+      if (lastClaim == null) return true;
+      
+      DateTime lastClaimDate = DateTime.parse(lastClaim);
+      DateTime now = DateTime.now();
+      
+      return now.difference(lastClaimDate).inHours >= 24;
+    } catch (e) {
+      // En cas d'erreur, on considère que le bonus peut être réclamé
+      debugPrint('Erreur lors de la vérification du bonus quotidien: $e');
+      return true;
+    }
   }
   
   String getTimeUntilNextBonus() {
-    String? lastClaim = _storage.getStringSync('lastDailyBonus');
-    if (lastClaim == null) return 'now';
-    
-    DateTime lastClaimDate = DateTime.parse(lastClaim);
-    DateTime nextBonus = lastClaimDate.add(const Duration(hours: 24));
-    DateTime now = DateTime.now();
-    
-    if (now.isAfter(nextBonus)) return 'now';
-    
-    Duration remaining = nextBonus.difference(now);
-    int hours = remaining.inHours;
-    int minutes = remaining.inMinutes % 60;
-    
-    if (hours > 0) {
-      return '${hours}h ${minutes}m';
-    } else {
-      return '${minutes}m';
+    try {
+      String? lastClaim = _storage.getStringSync('lastDailyBonus');
+      if (lastClaim == null) return 'now';
+      
+      DateTime lastClaimDate = DateTime.parse(lastClaim);
+      DateTime nextBonus = lastClaimDate.add(const Duration(hours: 24));
+      DateTime now = DateTime.now();
+      
+      if (now.isAfter(nextBonus)) return 'now';
+      
+      Duration remaining = nextBonus.difference(now);
+      int hours = remaining.inHours;
+      int minutes = remaining.inMinutes % 60;
+      
+      if (hours > 0) {
+        return '${hours}h ${minutes}m';
+      } else {
+        return '${minutes}m';
+      }
+    } catch (e) {
+      // En cas d'erreur, on considère que le bonus peut être réclamé maintenant
+      debugPrint('Erreur lors du calcul du temps restant pour le bonus: $e');
+      return 'now';
     }
   }
 }

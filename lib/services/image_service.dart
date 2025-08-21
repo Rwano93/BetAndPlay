@@ -7,10 +7,10 @@ class ImageService {
 
   // Images des jeux
   static const Map<String, String> gameImages = {
-    'Blackjack': 'assets/images/real_games/blackjack.jpg',
-    'Roulette': 'assets/images/real_games/roulette.jpg',
-    'Baccarat': 'assets/images/real_games/baccarat.jpg',
-    'Poker': 'assets/images/real_games/poker.jpg',
+    'Blackjack': 'assets/images/games/blackjack.svg',
+    'Roulette': 'assets/images/games/roulette.svg',
+    'Baccarat': 'assets/images/games/baccarat.svg',
+    'Poker': 'assets/images/games/poker.svg',
   };
 
   // Images des avatars
@@ -63,6 +63,22 @@ class ImageService {
       width: width,
       height: height,
       fit: BoxFit.contain,
+      errorBuilder: (context, error, stackTrace) {
+        // Fallback vers un avatar par défaut en cas d'erreur
+        return Container(
+          width: width,
+          height: height,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: const Color(0xFFFF006E),
+          ),
+          child: Icon(
+            Icons.person,
+            color: Colors.white,
+            size: (width ?? 40) * 0.6,
+          ),
+        );
+      },
     );
   }
 

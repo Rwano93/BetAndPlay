@@ -1,4 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter/foundation.dart';
 
 class StorageService {
   static SharedPreferences? _prefs;
@@ -59,14 +60,41 @@ class StorageService {
   
   // Synchronous version for immediate access
   String? getStringSync(String key) {
-    return _prefs?.getString(key);
+    if (_prefs == null) {
+      // Si pas encore initialisé, on retourne null pour éviter les erreurs
+      return null;
+    }
+    try {
+      return _prefs!.getString(key);
+    } catch (e) {
+      debugPrint('Erreur lors de la lecture synchrone de $key: $e');
+      return null;
+    }
   }
   
   int? getIntSync(String key) {
-    return _prefs?.getInt(key);
+    if (_prefs == null) {
+      // Si pas encore initialisé, on retourne null pour éviter les erreurs
+      return null;
+    }
+    try {
+      return _prefs!.getInt(key);
+    } catch (e) {
+      debugPrint('Erreur lors de la lecture synchrone de $key: $e');
+      return null;
+    }
   }
   
   bool? getBoolSync(String key) {
-    return _prefs?.getBool(key);
+    if (_prefs == null) {
+      // Si pas encore initialisé, on retourne null pour éviter les erreurs
+      return null;
+    }
+    try {
+      return _prefs!.getBool(key);
+    } catch (e) {
+      debugPrint('Erreur lors de la lecture synchrone de $key: $e');
+      return null;
+    }
   }
 }
