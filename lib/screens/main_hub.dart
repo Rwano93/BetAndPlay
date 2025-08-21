@@ -356,7 +356,7 @@ class _MainHubState extends State<MainHub> with TickerProviderStateMixin {
               crossAxisCount: 2,
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
-              childAspectRatio: 2.5,
+              childAspectRatio: 2.8,
               children: AnimationConfiguration.toStaggeredList(
                 duration: const Duration(milliseconds: 400),
                 childAnimationBuilder: (widget) => SlideAnimation(
@@ -376,7 +376,11 @@ class _MainHubState extends State<MainHub> with TickerProviderStateMixin {
                       final canClaim = transactionManager.getTimeUntilNextBonus() == 'now';
                       return _buildQuickActionCard(
                         title: 'Daily Bonus',
+<<<<<<< HEAD
                         subtitle: canClaim ? 'Claim now' : 'Claimed',
+=======
+                        subtitle: canClaim ? 'Claim rewards' : 'Claimed',
+>>>>>>> 6e97e830ee4c3cf3b618fa980838ab77e2f97a3d
                         icon: Icons.card_giftcard,
                         colors: canClaim 
                             ? const [Color(0xFFFFD700), Color(0xFFFFA000)]
